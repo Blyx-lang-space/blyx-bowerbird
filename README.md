@@ -6,6 +6,9 @@ Decide whether a proposed numeric-core dependency upgrade fits a declared versio
 
 String sorting places 1.10 before 1.2. Check numeric ordering and the consumer's upper bound separately. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-bowerbird](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-bowerbird.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-bowerbird)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-bowerbird** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-bowerbird-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/bowerbird#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bowerbird-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bowerbird-starter-0.1.0.zip)
