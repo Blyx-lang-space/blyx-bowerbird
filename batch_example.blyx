@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(bowerbird_batch_header());
+    println!(bowerbird_batch_record("1,2,9\t1,10,0\t1,0,0\t2,0,0"));
+    println!(bowerbird_batch_record("1,2,9\t1,1,0\t1,0,0\t2,0,0"));
+}

@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use bowerbird;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn bowerbird_batch_header() -> str { "installed\tcandidate\tlower\tupper" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn bowerbird_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_installed = text_trim(args_at(fields, 0));
+    let installed = batch_numbers(raw_installed);
+    if len(installed) == 0 && raw_installed != "[]" { return [1]; }
+    let raw_candidate = text_trim(args_at(fields, 1));
+    let candidate = batch_numbers(raw_candidate);
+    if len(candidate) == 0 && raw_candidate != "[]" { return [2]; }
+    let raw_lower = text_trim(args_at(fields, 2));
+    let lower = batch_numbers(raw_lower);
+    if len(lower) == 0 && raw_lower != "[]" { return [3]; }
+    let raw_upper = text_trim(args_at(fields, 3));
+    let upper = batch_numbers(raw_upper);
+    if len(upper) == 0 && raw_upper != "[]" { return [4]; }
+    let result = bowerbird_upgrade(installed, candidate, lower, upper);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
