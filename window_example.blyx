@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = bowerbird_bind_columns("trace_id\tupper\tlower\tcandidate\tinstalled");
+    let result = bowerbird_bound_record(binding, "request-42\t2,0,0\t1,0,0\t1,10,0\t1,2,9");
+    println!("Bound result");
+    println!(result);
+}
