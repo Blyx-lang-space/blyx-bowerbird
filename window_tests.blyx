@@ -19,4 +19,12 @@ fn main() {
     if args_len(bowerbird_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(bowerbird_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(bowerbird_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = bowerbird_bind_columns("﻿installed\tcandidate\tlower\tupper");
+    let clean = bowerbird_bind_columns("installed\tcandidate\tlower\tupper");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = bowerbird_bound_record(exported, "1,2,9\t1,10,0\t1,0,0\t2,0,0");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(bowerbird_bind_columns("installed\t﻿candidate\tlower\tupper")) != 0 { process_exit(43); }
+    if args_len(bowerbird_bind_columns("﻿﻿installed\tcandidate\tlower\tupper")) != 0 { process_exit(44); }
 }
